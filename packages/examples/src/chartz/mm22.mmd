@@ -1,0 +1,50 @@
+flowchart TD
+	%% Inputs
+	SUPPLY(["🤖 Agents + 🏗️ Platforms<br>raw activity · revenue · risk"])
+	CAP[("💰 Capital pools<br>Retail · Pros · LPs · Investors · Institutions")]
+
+	%% 5 layers
+	L1[["LAYER 1 · SETTLE<br><i>verifiable records</i>"]]
+	L2[["LAYER 2 · ACTIVATE<br><i>controlled actors</i>"]]
+	L3[["LAYER 3 · PROVE<br><i>underwritable proof</i>"]]
+	L4[["LAYER 4 · TRADE<br><i>capital markets</i>"]]
+	L5[["LAYER 5 · CAPITALIZE<br><i>financial products</i>"]]
+
+	%% Gates per layer
+	G1{"Records<br>exist?"}
+	G2{"Safe to<br>operate?"}
+	G3{"Underwritable?"}
+	G4{"Tradable?"}
+	G5{"Investable?"}
+
+	%% Outcome
+	OUT(("📈 Capitalized<br>agent economy"))
+
+	%% Supply pipe
+	SUPPLY ==>|"raw activity"| L1
+	L1 --> G1
+	G1 -->|"yes"| L2
+	G1 -.->|"no"| SUPPLY
+	L2 --> G2
+	G2 -->|"yes"| L3
+	L3 --> G3
+	G3 -->|"yes"| L4
+	L4 --> G4
+	G4 -->|"yes"| L5
+	L5 --> G5
+	G5 -->|"yes"| OUT
+
+	%% Capital entry points
+	CAP ==>|"$ trade · liquidity"| L4
+	CAP ==>|"$ allocation · underwriting"| L5
+
+	classDef supply fill:#fff3e0,stroke:#e65100,color:#000,stroke-width:2px
+	classDef capital fill:#f3e5f5,stroke:#6a1b9a,color:#000,stroke-width:2px
+	classDef layer fill:#e3f2fd,stroke:#0d47a1,color:#000,stroke-width:2px
+	classDef decision fill:#fffde7,stroke:#f9a825,color:#000
+	classDef endpoint fill:#e8f5e9,stroke:#1b5e20,color:#000,stroke-width:2px
+	class SUPPLY supply
+	class CAP capital
+	class L1,L2,L3,L4,L5 layer
+	class G1,G2,G3,G4,G5 decision
+	class OUT endpoint
